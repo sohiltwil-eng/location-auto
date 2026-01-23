@@ -1,713 +1,720 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CATARINK | كراء السيارات - NADOR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CATARINK – Location Auto Nador</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 
   <style>
     :root{
-      --bg:#0b0f19;
-      --card:#121a2a;
-      --card2:#0f1626;
+      --bg:#070707;
+      --bg2:#0d0d0d;
       --text:#ffffff;
-      --muted:#b7c0d6;
-      --brand:#25D366;
-      --brand2:#2b7cff;
+      --muted:#bdbdbd;
+      --muted2:#8c8c8c;
       --line:rgba(255,255,255,.08);
-      --shadow: 0 18px 40px rgba(0,0,0,.35);
+      --glass:rgba(0,0,0,.55);
+      --shadow: 0 18px 50px rgba(0,0,0,.6);
       --radius:22px;
     }
 
-    *{box-sizing:border-box}
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Inter",system-ui,Arial;}
+    html{scroll-behavior:smooth;}
     body{
-      margin:0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: radial-gradient(900px 500px at 80% -10%, rgba(43,124,255,.25), transparent 55%),
-                  radial-gradient(900px 500px at 10% 0%, rgba(37,211,102,.18), transparent 55%),
+      background: radial-gradient(1200px 600px at 70% -10%, rgba(255,255,255,.06), transparent 60%),
+                  radial-gradient(900px 500px at 10% 20%, rgba(255,255,255,.05), transparent 60%),
                   var(--bg);
       color:var(--text);
+      overflow-x:hidden;
     }
 
-    a{color:inherit;text-decoration:none}
-    img{max-width:100%;display:block}
-
-    .container{
-      max-width:1100px;
-      margin:0 auto;
-      padding:18px;
-    }
-
-    /* Header */
+    /* ===== NAV ===== */
     header{
-      position:sticky;
-      top:0;
-      z-index:50;
-      background: rgba(11,15,25,.72);
-      backdrop-filter: blur(10px);
-      border-bottom:1px solid var(--line);
-    }
-
-    .nav{
+      position:fixed;
+      top:0;left:0;right:0;
+      z-index:9999;
+      padding:16px 18px;
       display:flex;
       align-items:center;
       justify-content:space-between;
-      gap:12px;
-      padding:14px 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,.72), rgba(0,0,0,.25));
+      backdrop-filter: blur(14px);
+      border-bottom:1px solid var(--line);
     }
-
-    .logo{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      font-weight:bold;
-      letter-spacing:.5px;
+    .brand{
+      display:flex;align-items:center;gap:10px;
+      letter-spacing:2px;
+      font-weight:600;
+      font-size:14px;
+      text-transform:uppercase;
     }
-
-    .logo-badge{
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: rgba(255,255,255,.9);
+      box-shadow: 0 0 25px rgba(255,255,255,.35);
+    }
+    nav{
+      display:flex;align-items:center;gap:14px;
+    }
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
       font-size:12px;
-      color:var(--muted);
-      border:1px solid var(--line);
-      padding:6px 10px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      padding:10px 10px;
       border-radius:999px;
+      transition:.25s;
+    }
+    nav a:hover{
+      color:var(--text);
+      background: rgba(255,255,255,.06);
     }
 
-    .nav-links{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-      justify-content:flex-end;
+    /* ===== SECTIONS ===== */
+    section{
+      padding:110px 18px 70px;
+      max-width:1100px;
+      margin:auto;
     }
 
-    .nav-links a{
-      padding:9px 12px;
-      border-radius:999px;
-      border:1px solid var(--line);
-      color:var(--muted);
-      transition:.2s;
-    }
-    .nav-links a:hover{
-      color:#fff;
-      border-color:rgba(255,255,255,.18);
-      transform:translateY(-2px);
-    }
-
-    /* Hero (جوج مربعات بحال الرسم) */
+    /* ===== HERO PARALLAX ===== */
     .hero{
-      margin-top:16px;
-      display:grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap:14px;
-    }
-
-    .hero-box{
-      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      box-shadow:var(--shadow);
-      padding:18px;
-      min-height:180px;
-      overflow:hidden;
+      min-height:100vh;
+      display:flex;
+      align-items:flex-end;
+      padding:120px 18px 90px;
       position:relative;
+      max-width:1200px;
     }
-
-    .hero-box::after{
+    .hero-bg{
+      position:absolute;
+      inset:0;
+      z-index:-2;
+      overflow:hidden;
+      border-radius:0;
+    }
+    .hero-bg::before{
       content:"";
       position:absolute;
-      inset:-60px;
-      background: radial-gradient(circle, rgba(37,211,102,.18), transparent 60%);
-      opacity:.6;
-      transform: rotate(15deg);
-      pointer-events:none;
+      inset:-30px;
+      background:url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=80")
+        center/cover no-repeat;
+      transform: scale(1.15);
+      filter: grayscale(100%) contrast(1.05) brightness(.65);
+      will-change: transform;
+    }
+    .hero-bg::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(to top, rgba(0,0,0,.92), rgba(0,0,0,.35) 55%, rgba(0,0,0,.85));
     }
 
-    .hero h1{
-      margin:0 0 10px;
-      font-size:28px;
-      position:relative;
-      z-index:2;
+    .hero-content{
+      width:100%;
+      display:grid;
+      grid-template-columns: 1.4fr .6fr;
+      gap:20px;
+      align-items:end;
     }
 
-    .hero p{
-      margin:0;
+    .hero-title{
+      font-size:52px;
+      font-weight:300;
+      letter-spacing:1px;
+      line-height:1.05;
+      max-width:760px;
+    }
+    .hero-sub{
+      margin-top:16px;
       color:var(--muted);
-      line-height:1.8;
-      position:relative;
-      z-index:2;
+      max-width:520px;
+      font-size:14px;
+      line-height:1.7;
     }
 
-    .cta{
-      margin-top:14px;
+    .hero-actions{
       display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-      position:relative;
-      z-index:2;
+      flex-direction:column;
+      gap:12px;
+      align-items:flex-end;
     }
 
     .btn{
-      padding:12px 16px;
-      border-radius:14px;
-      border:1px solid var(--line);
-      background:transparent;
-      color:#fff;
-      cursor:pointer;
-      transition:.2s;
-      font-weight:bold;
-    }
-
-    .btn.main{
-      background:var(--brand);
-      border-color:transparent;
-      color:#001b0b;
-    }
-
-    .btn.blue{
-      background: rgba(43,124,255,.15);
-      border-color: rgba(43,124,255,.35);
-    }
-
-    /* Sections */
-    section{margin-top:18px}
-    .section-title{
-      display:flex;
+      display:inline-flex;
       align-items:center;
-      justify-content:space-between;
+      justify-content:center;
       gap:10px;
-      margin-bottom:10px;
-    }
-    .section-title h2{
-      margin:0;
-      font-size:18px;
-    }
-    .section-title span{
-      color:var(--muted);
-      font-size:13px;
-    }
-
-    /* About us */
-    .about{
-      background:var(--card);
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      padding:18px;
-      box-shadow:var(--shadow);
-    }
-    .about p{margin:0;color:var(--muted);line-height:1.9}
-
-    /* 3 Buttons (3 مربعات صغار) */
-    .quick{
-      display:grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap:12px;
-      margin-top:14px;
-    }
-
-    .quick .q{
-      background:var(--card2);
-      border:1px solid var(--line);
-      border-radius:18px;
-      padding:14px;
-      min-height:90px;
-      transition:.25s ease;
-      box-shadow: 0 10px 30px rgba(0,0,0,.2);
-    }
-    .quick .q:hover{
-      transform: translateY(-6px);
-      border-color: rgba(255,255,255,.16);
-    }
-
-    .q h3{margin:0 0 8px;font-size:15px}
-    .q p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
-
-    /* Products grid */
-    .products{
-      display:grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap:12px;
-    }
-
-    .product{
-      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
-      border:1px solid var(--line);
-      border-radius:18px;
-      overflow:hidden;
-      box-shadow:var(--shadow);
-      transition:.25s ease;
-    }
-
-    .product:hover{
-      transform: translateY(-6px) scale(1.01);
-      border-color: rgba(37,211,102,.35);
-    }
-
-    .product img{
-      height:140px;
-      width:100%;
-      object-fit:cover;
-      background:#0a0f1a;
-    }
-
-    .product .info{
-      padding:12px;
-    }
-
-    .product .info h4{
-      margin:0 0 6px;
-      font-size:15px;
-    }
-
-    .product .info p{
-      margin:0 0 10px;
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.6;
-    }
-
-    .product .meta{
-      display:flex;
-      gap:8px;
-      flex-wrap:wrap;
-    }
-
-    .tag{
-      font-size:12px;
-      padding:6px 10px;
+      padding:12px 14px;
       border-radius:999px;
       border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      text-decoration:none;
+      font-size:13px;
+      transition:.25s;
+      width:100%;
+      max-width:260px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .btn:hover{
+      transform: translateY(-2px);
+      background: rgba(255,255,255,.1);
+      border-color: rgba(255,255,255,.18);
+    }
+    .btn.primary{
+      background: rgba(255,255,255,.92);
+      color:#000;
+      border-color: rgba(255,255,255,.9);
+    }
+    .btn.primary:hover{
+      background: rgba(255,255,255,1);
+    }
+
+    /* ===== TITLES ===== */
+    .kicker{
+      font-size:12px;
+      color:var(--muted2);
+      letter-spacing:2px;
+      text-transform:uppercase;
+      margin-bottom:14px;
+    }
+    .section-title{
+      font-size:34px;
+      font-weight:300;
+      line-height:1.1;
+      margin-bottom:22px;
+    }
+
+    /* ===== CARDS GRID ===== */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:16px;
+    }
+    .card{
+      grid-column: span 6;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      overflow:hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      position:relative;
+      transform: translateY(16px);
+      opacity:0;
+      filter: blur(10px);
+      transition: transform .8s ease, opacity .8s ease, filter .8s ease;
+    }
+    .card.show{
+      transform: translateY(0);
+      opacity:1;
+      filter: blur(0);
+    }
+    .media{
+      position:relative;
+      height:320px;
+      overflow:hidden;
+    }
+    .media img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      filter: grayscale(100%) contrast(1.05) brightness(.78);
+      transform: scale(1.08);
+      transition: transform 1.2s ease, filter 1.2s ease;
+      will-change: transform;
+    }
+    .card:hover .media img{
+      transform: scale(1.18);
+      filter: grayscale(60%) contrast(1.05) brightness(.88);
+    }
+    .badge{
+      position:absolute;
+      top:14px;left:14px;
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:12px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(10px);
+      color:var(--text);
+    }
+    .content{
+      padding:18px;
+    }
+    .car-name{
+      font-weight:400;
+      font-size:16px;
+      letter-spacing:1px;
+    }
+    .car-meta{
+      margin-top:8px;
       color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+    .card-actions{
+      display:flex;
+      gap:10px;
+      margin-top:14px;
+      flex-wrap:wrap;
+    }
+    .mini{
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      text-decoration:none;
+      font-size:12px;
+      transition:.25s;
+    }
+    .mini:hover{
+      transform: translateY(-2px);
+      background: rgba(255,255,255,.1);
+    }
+
+    /* ===== BOOKING FORM ===== */
+    .panel{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.03);
+      padding:18px;
+      box-shadow: var(--shadow);
+      transform: translateY(16px);
+      opacity:0;
+      filter: blur(10px);
+      transition: transform .8s ease, opacity .8s ease, filter .8s ease;
+    }
+    .panel.show{
+      transform: translateY(0);
+      opacity:1;
+      filter: blur(0);
+    }
+    form{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+      margin-top:10px;
+    }
+    .field{
+      grid-column: span 6;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .field.full{ grid-column: span 12; }
+    label{
+      font-size:12px;
+      color:var(--muted2);
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+    input, select, textarea{
+      background: rgba(0,0,0,.45);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      padding:12px 12px;
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    textarea{min-height:120px;resize:none;}
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(255,255,255,.28);
+    }
+
+    .submit-row{
+      grid-column: span 12;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:4px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer{
+      padding:70px 18px 90px;
+      border-top:1px solid var(--line);
+      background: linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,.35));
+      max-width:1100px;
+      margin:auto;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:16px;
+    }
+    .footer-title{
+      font-size:40px;
+      font-weight:300;
+      line-height:1.05;
+    }
+    .footer-muted{
+      margin-top:12px;
+      color:var(--muted);
+      line-height:1.7;
+      font-size:14px;
+      max-width:560px;
+    }
+    .links{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:16px;
       background: rgba(255,255,255,.03);
     }
-
-    .book{
-      margin-top:10px;
-      display:flex;
-      gap:8px;
-      flex-wrap:wrap;
-    }
-
-    .book a{
-      display:inline-block;
-      padding:10px 12px;
-      border-radius:14px;
-      border:1px solid var(--line);
-      font-weight:bold;
+    .links p{
+      color:var(--muted);
       font-size:13px;
-      transition:.2s;
+      margin-bottom:10px;
+    }
+    .links a{
+      display:block;
+      color:var(--text);
+      text-decoration:none;
+      padding:10px 10px;
+      border-radius:14px;
+      border:1px solid transparent;
+      transition:.25s;
+      font-size:14px;
+    }
+    .links a:hover{
+      border-color: rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      transform: translateY(-2px);
     }
 
-    .book a:hover{transform:translateY(-2px)}
-
-    .book a.whatsapp{
-      background:var(--brand);
-      border-color:transparent;
-      color:#001b0b;
-    }
-
-    .book a.call{
-      background: rgba(255,255,255,.05);
-      color:#fff;
-    }
-
-    /* Blog */
-    .blog{
-      background:var(--card);
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      padding:18px;
-      box-shadow:var(--shadow);
-    }
-
-    .blog-grid{
-      display:grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap:12px;
-      margin-top:10px;
-    }
-
-    .blog-card{
-      background: rgba(255,255,255,.04);
-      border:1px solid var(--line);
-      border-radius:18px;
-      padding:14px;
-      transition:.25s ease;
-    }
-
-    .blog-card:hover{
-      transform: translateY(-6px);
-      border-color: rgba(43,124,255,.35);
-    }
-
-    .blog-card h4{margin:0 0 8px}
-    .blog-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
-
-    /* Newsletter */
-    .newsletter{
-      background: linear-gradient(90deg, rgba(37,211,102,.12), rgba(43,124,255,.12));
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      padding:18px;
-      box-shadow:var(--shadow);
+    /* ===== WhatsApp Floating Button ===== */
+    .whatsapp{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      z-index:99999;
+      width:58px;height:58px;
+      border-radius:999px;
       display:flex;
       align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      flex-wrap:wrap;
+      justify-content:center;
+      background: rgba(255,255,255,.92);
+      color:#000;
+      text-decoration:none;
+      box-shadow: 0 18px 60px rgba(0,0,0,.6);
+      border:1px solid rgba(255,255,255,.9);
+      transition:.25s;
+    }
+    .whatsapp:hover{
+      transform: translateY(-3px) scale(1.03);
+    }
+    .wa-icon{
+      width:26px;height:26px;
     }
 
-    .newsletter .left{
-      max-width:520px;
-    }
-
-    .newsletter h3{margin:0 0 6px}
-    .newsletter p{margin:0;color:var(--muted);line-height:1.7}
-
-    .newsletter form{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-    }
-
-    input{
-      padding:12px 14px;
-      border-radius:14px;
-      border:1px solid var(--line);
-      background: rgba(0,0,0,.25);
-      color:#fff;
-      outline:none;
-      min-width:220px;
-    }
-
-    /* Text bar */
-    .textbar{
-      background:var(--card2);
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      padding:18px;
-      box-shadow:var(--shadow);
-      color:var(--muted);
-      line-height:1.9;
-    }
-
-    /* Footer */
-    footer{
-      margin-top:18px;
-      padding:18px;
-      border-top:1px solid var(--line);
-      color:var(--muted);
-      text-align:center;
-    }
-
-    /* Floating WhatsApp */
-    .float-wa{
-      position:fixed;
-      left:16px;
-      bottom:16px;
-      background:var(--brand);
-      color:#001b0b;
-      padding:12px 14px;
-      border-radius:999px;
-      font-weight:bold;
-      box-shadow: 0 18px 35px rgba(0,0,0,.35);
-      border:1px solid rgba(255,255,255,.12);
-      transition:.2s;
-      z-index:99;
-    }
-    .float-wa:hover{
-      transform: translateY(-3px);
-    }
-
-    /* ===== Animations ===== */
-    @keyframes fadeUp{
-      from{opacity:0; transform: translateY(18px)}
-      to{opacity:1; transform: translateY(0)}
-    }
-    @keyframes fadeLeft{
-      from{opacity:0; transform: translateX(-18px)}
-      to{opacity:1; transform: translateX(0)}
-    }
-    @keyframes glow{
-      0%{box-shadow: 0 0 0 rgba(37,211,102,0)}
-      100%{box-shadow: 0 0 30px rgba(37,211,102,.25)}
-    }
-
-    .anim{
+    /* ===== Reveal Animation Helpers ===== */
+    .reveal{
       opacity:0;
-      transform: translateY(18px);
+      transform: translateY(16px);
+      filter: blur(10px);
+      transition: all .9s ease;
     }
-
-    .show{
+    .reveal.show{
       opacity:1;
       transform: translateY(0);
-      animation: fadeUp .8s ease forwards;
+      filter: blur(0);
     }
 
-    .hero-anim{
-      animation: fadeLeft .9s ease forwards;
-    }
-
-    .btn:hover{
-      transform: translateY(-3px);
-      transition:.2s;
-    }
-
-    .btn.main:hover{
-      animation: glow .6s ease;
-    }
-
-    /* Responsive */
-    @media(max-width: 980px){
-      .hero{grid-template-columns:1fr}
-      .products{grid-template-columns: repeat(2, 1fr);}
-      .blog-grid{grid-template-columns:1fr}
-      .quick{grid-template-columns:1fr}
+    /* ===== MOBILE ===== */
+    @media (max-width: 900px){
+      .hero-content{
+        grid-template-columns: 1fr;
+        gap:18px;
+      }
+      .hero-actions{
+        align-items:flex-start;
+      }
+      .hero-title{font-size:40px;}
+      .card{grid-column: span 12;}
+      .media{height:260px;}
+      .field{grid-column: span 12;}
+      .footer-grid{grid-template-columns: 1fr;}
+      nav{gap:6px;}
+      nav a{padding:8px 8px;}
     }
   </style>
 </head>
 
 <body>
 
-<header>
-  <div class="container">
-    <div class="nav">
-      <div class="logo">
-        <span>🚗 CATARINK</span>
-        <span class="logo-badge">NADOR</span>
+  <!-- NAV -->
+  <header>
+    <div class="brand"><span class="dot"></span> CATARINK</div>
+    <nav>
+      <a href="#work">Voitures</a>
+      <a href="#booking">Réserver</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-bg" id="heroBg"></div>
+
+    <div class="hero-content">
+      <div class="reveal" id="heroText">
+        <div class="kicker">Location Auto • Nador</div>
+        <h1 class="hero-title">Minimal. Luxe. Rapide.<br/>Votre voiture en 1 minute.</h1>
+        <p class="hero-sub">
+          CATARINK vous propose des voitures propres, modernes et confortables à Nador.
+          Réservation simple + livraison possible.
+        </p>
       </div>
 
-      <div class="nav-links">
-        <a href="#about">حولنا</a>
-        <a href="#cars">السيارات</a>
-        <a href="#blog">نصائح</a>
-        <a href="#contact">تواصل</a>
+      <div class="hero-actions reveal" id="heroBtns">
+        <a class="btn primary" href="#booking">🚗 Réserver maintenant</a>
+        <a class="btn" href="#work">Voir les voitures</a>
       </div>
     </div>
-  </div>
-</header>
+  </section>
 
-<main class="container">
+  <!-- WORK -->
+  <section id="work">
+    <div class="kicker reveal">Selected Cars</div>
+    <h2 class="section-title reveal">Nos voitures disponibles</h2>
 
-  <!-- Hero -->
-  <div class="hero">
-    <div class="hero-box anim hero-anim">
-      <h1>كراء السيارات في الناظور 🚘</h1>
-      <p>
-        مرحبا بك في <b>CATARINK</b> 🌟  
-        نوفر لك سيارات نظيفة، ثمن مناسب، وخدمة سريعة عبر واتساب.
+    <div class="grid">
+      <article class="card" data-car="Range Rover Sport">
+        <div class="media">
+          <span class="badge">LUXE • 2024</span>
+          <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1d?auto=format&fit=crop&w=1800&q=80" alt="Range Rover">
+        </div>
+        <div class="content">
+          <div class="car-name">Range Rover Sport</div>
+          <div class="car-meta">Confort premium • Clim • Bluetooth • Automatique</div>
+          <div class="card-actions">
+            <a class="mini" href="#booking" onclick="selectCar('Range Rover Sport')">Réserver</a>
+            <a class="mini" target="_blank" href="https://wa.me/212713269054?text=Salam%20CATARINK%2C%20bghit%20n7جز%20Range%20Rover%20Sport">WhatsApp</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-car="Mercedes Classe A">
+        <div class="media">
+          <span class="badge">CONFORT • 2023</span>
+          <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1800&q=80" alt="Mercedes">
+        </div>
+        <div class="content">
+          <div class="car-name">Mercedes Classe A</div>
+          <div class="car-meta">Sport & élégant • Économie • Parfait pour la ville</div>
+          <div class="card-actions">
+            <a class="mini" href="#booking" onclick="selectCar('Mercedes Classe A')">Réserver</a>
+            <a class="mini" target="_blank" href="https://wa.me/212713269054?text=Salam%20CATARINK%2C%20bghit%20n7جز%20Mercedes%20Classe%20A">WhatsApp</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-car="BMW Série 5">
+        <div class="media">
+          <span class="badge">BUSINESS • 2024</span>
+          <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1800&q=80" alt="BMW">
+        </div>
+        <div class="content">
+          <div class="car-name">BMW Série 5</div>
+          <div class="car-meta">Puissance & style • Long trajet • Ultra confortable</div>
+          <div class="card-actions">
+            <a class="mini" href="#booking" onclick="selectCar('BMW Série 5')">Réserver</a>
+            <a class="mini" target="_blank" href="https://wa.me/212713269054?text=Salam%20CATARINK%2C%20bghit%20n7جز%20BMW%20S%C3%A9rie%205">WhatsApp</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-car="Dacia Duster">
+        <div class="media">
+          <span class="badge">SUV • ÉCO</span>
+          <img src="https://images.unsplash.com/photo-1618843479313-40f8d3d7d8b8?auto=format&fit=crop&w=1800&q=80" alt="Duster">
+        </div>
+        <div class="content">
+          <div class="car-name">Dacia Duster</div>
+          <div class="car-meta">Pratique • Spacieux • Idéal famille</div>
+          <div class="card-actions">
+            <a class="mini" href="#booking" onclick="selectCar('Dacia Duster')">Réserver</a>
+            <a class="mini" target="_blank" href="https://wa.me/212713269054?text=Salam%20CATARINK%2C%20bghit%20n7جز%20Dacia%20Duster">WhatsApp</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="booking">
+    <div class="kicker reveal">Booking</div>
+    <h2 class="section-title reveal">Réservez votre voiture</h2>
+
+    <div class="panel" id="bookingPanel">
+      <p style="color: var(--muted); line-height: 1.7; font-size: 14px;">
+        Remplissez le formulaire et cliquez sur <b>Envoyer sur WhatsApp</b>.  
+        On vous répond rapidement ✅
       </p>
 
-      <div class="cta">
-        <button class="btn main" onclick="goWhatsApp()">📲 حجز عبر واتساب</button>
-        <button class="btn blue" onclick="document.getElementById('cars').scrollIntoView({behavior:'smooth'})">🚗 شوف السيارات</button>
-      </div>
-    </div>
-
-    <div class="hero-box anim">
-      <h1>📍 NADOR</h1>
-      <p>
-        خدمة كراء سيارات يومية / أسبوعية / شهرية.  
-        متوفرين 24/24 وكنجاوبوك بسرعة.
-      </p>
-      <div class="cta">
-        <a class="btn" href="tel:+212713269054">📞 اتصال</a>
-        <a class="btn" href="https://maps.google.com/?q=Nador" target="_blank">🗺️ Google Maps</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- About -->
-  <section class="about anim" id="about">
-    <div class="section-title">
-      <h2>ℹ️ About us</h2>
-      <span>CATARINK | كراء السيارات</span>
-    </div>
-
-    <p>
-      نحن شركة كراء سيارات في <b>الناظور</b>، كنوفرو سيارات مريحة و اقتصادية للعائلات والسفر.
-      الهدف ديالنا هو نخليو التجربة ديالك سهلة: كتختار السيارة ➜ كتواصل معنا ➜ كتحجز بسرعة.
-    </p>
-
-    <!-- 3 buttons -->
-    <div class="quick">
-      <div class="q anim">
-        <h3>⚡ خدمة سريعة</h3>
-        <p>كتجاوبك بسرعة عبر واتساب وكنسيفطو ليك التفاصيل.</p>
-      </div>
-
-      <div class="q anim">
-        <h3>💰 أثمنة مناسبة</h3>
-        <p>ثمن مزيان حسب الأيام والسيارة، ومرونة فالحجز.</p>
-      </div>
-
-      <div class="q anim">
-        <h3>🛡️ ثقة و نظافة</h3>
-        <p>سيارات نقية ومهيأة للسفر والمدينة.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Products -->
-  <section id="cars">
-    <div class="section-title">
-      <h2>🚗 Products (السيارات)</h2>
-      <span>اختار السيارة اللي كتناسـبك</span>
-    </div>
-
-    <div class="products">
-      <!-- Duster -->
-      <div class="product anim">
-        <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=1200&auto=format&fit=crop" alt="Dacia Duster">
-        <div class="info">
-          <h4>🚙 Dacia Duster</h4>
-          <p> SUV robuste et surélevé, idéal pour la famille et les voyages. </p>
-          <div class="meta">
-            <span class="tag">SUV</span>
-            <span class="tag">Voyage</span>
-            <span class="tag">Famille</span>
-          </div>
-
-          <div class="book">
-            <a class="whatsapp" href="https://wa.me/212713269054?text=سلام%20بغيت%20نحجز%20Dacia%20Duster%20في%20الناظور" target="_blank">واتساب</a>
-            <a class="call" href="tel:+212713269054">اتصال</a>
-          </div>
+      <form id="bookingForm">
+        <div class="field">
+          <label>Nom complet</label>
+          <input id="name" type="text" placeholder="Votre nom" required>
         </div>
-      </div>
 
-      <!-- Logan -->
-      <div class="product anim">
-        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop" alt="Dacia Logan">
-        <div class="info">
-          <h4>🚘 Dacia Logan</h4>
-          <p> Berline pratique et spacieuse, adaptée à un usage familial. </p>
-          <div class="meta">
-            <span class="tag">Berline</span>
-            <span class="tag">Spacieuse</span>
-            <span class="tag">Économique</span>
-          </div>
-
-          <div class="book">
-            <a class="whatsapp" href="https://wa.me/212713269054?text=سلام%20بغيت%20نحجز%20Dacia%20Logan%20في%20الناظور" target="_blank">واتساب</a>
-            <a class="call" href="tel:+212713269054">اتصال</a>
-          </div>
+        <div class="field">
+          <label>Téléphone</label>
+          <input id="phone" type="tel" placeholder="+212..." required>
         </div>
-      </div>
 
-      <!-- Clio -->
-      <div class="product anim">
-        <img src="https://images.unsplash.com/photo-1549924231-f129b911e442?q=80&w=1200&auto=format&fit=crop" alt="Renault Clio">
-        <div class="info">
-          <h4>🚗 Renault Clio</h4>
-          <p> Citadine compacte et élégante, parfaite pour la ville et économique. </p>
-          <div class="meta">
-            <span class="tag">Citadine</span>
-            <span class="tag">Ville</span>
-            <span class="tag">Compacte</span>
-          </div>
-
-          <div class="book">
-            <a class="whatsapp" href="https://wa.me/212713269054?text=سلام%20بغيت%20نحجز%20Renault%20Clio%20في%20الناظور" target="_blank">واتساب</a>
-            <a class="call" href="tel:+212713269054">اتصال</a>
-          </div>
+        <div class="field">
+          <label>Voiture</label>
+          <select id="car" required>
+            <option value="">Choisir une voiture</option>
+            <option>Range Rover Sport</option>
+            <option>Mercedes Classe A</option>
+            <option>BMW Série 5</option>
+            <option>Dacia Duster</option>
+          </select>
         </div>
-      </div>
 
-      <!-- Extra car -->
-      <div class="product anim">
-        <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=1200&auto=format&fit=crop" alt="Car">
-        <div class="info">
-          <h4>⭐ سيارة أخرى</h4>
-          <p>إذا بغيتي موديل آخر، صيفط لينا فواتساب ونعطيوك المتوفر.</p>
-          <div class="meta">
-            <span class="tag">Disponible</span>
-            <span class="tag">WhatsApp</span>
-          </div>
-
-          <div class="book">
-            <a class="whatsapp" href="https://wa.me/212713269054?text=سلام%20بغيت%20نعرف%20شنو%20السيارات%20المتوفرة%20عندكم" target="_blank">واتساب</a>
-            <a class="call" href="tel:+212713269054">اتصال</a>
-          </div>
+        <div class="field">
+          <label>Ville</label>
+          <select id="city" required>
+            <option value="">Choisir</option>
+            <option>Nador</option>
+            <option>Al Hoceima</option>
+            <option>Oujda</option>
+            <option>Saïdia</option>
+            <option>Autre</option>
+          </select>
         </div>
-      </div>
+
+        <div class="field">
+          <label>Date début</label>
+          <input id="start" type="date" required>
+        </div>
+
+        <div class="field">
+          <label>Date fin</label>
+          <input id="end" type="date" required>
+        </div>
+
+        <div class="field full">
+          <label>Message</label>
+          <textarea id="msg" placeholder="Ex: livraison à l'aéroport / heure / adresse..."></textarea>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="btn primary" style="cursor:pointer;border:none;">
+            📲 Envoyer sur WhatsApp
+          </button>
+          <a class="btn" href="#work">⬅️ Retour voitures</a>
+        </div>
+      </form>
     </div>
   </section>
 
-  <!-- Blog -->
-  <section class="blog anim" id="blog">
-    <div class="section-title">
-      <h2>📝 Blog (نصائح)</h2>
-      <span>نصائح قبل كراء السيارة</span>
-    </div>
-
-    <div class="blog-grid">
-      <div class="blog-card anim">
-        <h4>✅ شنو خاصك قبل الحجز؟</h4>
-        <p>حدد الأيام، المدينة، ونوع السيارة، وعيط لينا ولا صيفط فواتساب.</p>
+  <!-- FOOTER / CONTACT -->
+  <footer id="contact">
+    <div class="footer-grid">
+      <div class="reveal">
+        <div class="kicker">Get in touch</div>
+        <div class="footer-title">Let’s create<br/>something extraordinary.</div>
+        <p class="footer-muted">
+          CATARINK – Location Auto à Nador.  
+          خدمة سريعة، ثمن مناسب، و سيارات نقية 👌
+        </p>
+        <p class="footer-muted" style="margin-top:14px;">
+          📍 Nador<br/>
+          📞 +212 713 269 054
+        </p>
       </div>
 
-      <div class="blog-card anim">
-        <h4>🛡️ السلامة فالسفر</h4>
-        <p>ديما راقب الزيت والهواء، وخلي الوثائق معاك باش تكون مرتاح.</p>
-      </div>
-
-      <div class="blog-card anim">
-        <h4>💡 كيفاش تختار السيارة؟</h4>
-        <p>المدينة = Clio، السفر والعائلة = Duster، استعمال عائلي = Logan.</p>
+      <div class="links reveal">
+        <p>Contact rapide</p>
+        <a href="tel:+212713269054">📞 Appeler</a>
+        <a target="_blank" href="https://wa.me/212713269054?text=Salam%20CATARINK%2C%20bghit%20n7جز%20voiture">💬 WhatsApp</a>
+        <a href="#booking">🚗 Réserver</a>
+        <a href="#top">⬆️ Haut</a>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <!-- Newsletter -->
-  <section class="newsletter anim">
-    <div class="left">
-      <h3>📩 Newsletter</h3>
-      <p>خلي الإيميل ديالك باش توصلك العروض والتخفيضات ديال CATARINK.</p>
-    </div>
+  <!-- WhatsApp Floating -->
+  <a class="whatsapp" target="_blank"
+     href="https://wa.me/212713269054?text=Salam%20CATARINK%2C%20bghit%20n7جز%20voiture">
+    <!-- Simple WhatsApp SVG -->
+    <svg class="wa-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16.02 3C9.39 3 4 8.3 4 14.82c0 2.28.7 4.4 1.9 6.17L4.6 29l8.2-1.25a12.4 12.4 0 0 0 3.22.42c6.63 0 12.02-5.3 12.02-11.82C28.04 8.3 22.65 3 16.02 3Z" fill="#000"/>
+      <path d="M16.02 5.2c5.41 0 9.82 4.3 9.82 9.62 0 5.32-4.41 9.62-9.82 9.62-1.1 0-2.15-.18-3.13-.5l-.7-.23-4.85.74.78-4.56-.46-.7a9.4 9.4 0 0 1-1.46-5.07c0-5.32 4.41-9.62 9.82-9.62Z" fill="#fff"/>
+      <path d="M13.9 11.2c-.22-.5-.45-.5-.66-.5h-.56c-.18 0-.48.07-.74.35-.25.28-.97.95-.97 2.31 0 1.36 1 2.68 1.14 2.86.14.18 1.94 3.1 4.8 4.22 2.38.94 2.87.75 3.39.7.52-.05 1.68-.68 1.92-1.34.24-.66.24-1.22.17-1.34-.07-.12-.25-.18-.52-.31-.28-.14-1.68-.83-1.94-.92-.25-.1-.44-.14-.62.14-.18.28-.72.92-.88 1.1-.17.18-.33.21-.61.07-.28-.14-1.2-.44-2.28-1.4-.84-.75-1.4-1.68-1.56-1.96-.16-.28-.02-.43.12-.57.12-.12.28-.31.42-.46.14-.16.18-.28.28-.46.1-.18.05-.35-.02-.5-.07-.14-.61-1.56-.84-2.06Z" fill="#000"/>
+    </svg>
+  </a>
 
-    <form onsubmit="event.preventDefault(); alert('شكرا! توصلنا بالإيميل ديالك ✅');">
-      <input type="email" placeholder="كتب الإيميل ديالك..." required />
-      <button class="btn main" type="submit">إرسال</button>
-    </form>
-  </section>
+  <script>
+    // ===== Reveal on scroll (blur + fade) =====
+    const revealEls = document.querySelectorAll(".reveal, .card, .panel");
 
-  <!-- Text bar -->
-  <section class="textbar anim" id="contact">
-    <b>📞 Contact:</b><br>
-    CATARINK - NADOR <br>
-    الهاتف: <a href="tel:+212713269054" style="color:#fff;font-weight:bold;">+212 713269054</a><br>
-    الموقع: <a href="https://catarink.ma" target="_blank" style="color:#fff;font-weight:bold;">catarink.ma</a>
-  </section>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) e.target.classList.add("show");
+      });
+    }, { threshold: 0.12 });
 
-</main>
+    revealEls.forEach(el => io.observe(el));
 
-<footer>
-  © <span id="year"></span> CATARINK - NADOR | جميع الحقوق محفوظة
-</footer>
-
-<a class="float-wa" href="https://wa.me/212713269054?text=سلام%20بغيت%20نحجز%20سيارة%20من%20CATARINK%20في%20الناظور" target="_blank">
-  💬 WhatsApp
-</a>
-
-<script>
-  // سنة تلقائية
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  // زر واتساب
-  function goWhatsApp(){
-    window.open("https://wa.me/212713269054?text=سلام%20بغيت%20نحجز%20سيارة%20من%20CATARINK%20في%20الناظور", "_blank");
-  }
-
-  // Animation on scroll
-  const items = document.querySelectorAll(".anim");
-  const observer = new IntersectionObserver((entries)=>{
-    entries.forEach((entry)=>{
-      if(entry.isIntersecting){
-        entry.target.classList.add("show");
-      }
+    // ===== Hero entrance =====
+    window.addEventListener("load", () => {
+      document.getElementById("heroText").classList.add("show");
+      document.getElementById("heroBtns").classList.add("show");
     });
-  }, {threshold: 0.15});
 
-  items.forEach(el => observer.observe(el));
-</script>
+    // ===== Parallax effect =====
+    const heroBg = document.getElementById("heroBg");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      // move background slightly
+      heroBg.style.transform = `translateY(${y * 0.15}px)`;
+      // zoom a bit
+      heroBg.style.filter = `blur(${Math.min(y/250, 6)}px)`;
+    });
+
+    // ===== Select car into form =====
+    function selectCar(name){
+      const carSelect = document.getElementById("car");
+      carSelect.value = name;
+    }
+
+    // ===== Booking -> WhatsApp message =====
+    document.getElementById("bookingForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const car = document.getElementById("car").value.trim();
+      const city = document.getElementById("city").value.trim();
+      const start = document.getElementById("start").value;
+      const end = document.getElementById("end").value;
+      const msg = document.getElementById("msg").value.trim();
+
+      const text =
+        `Salam CATARINK%0A` +
+        `Bghit n7جز voiture ✅%0A%0A` +
+        `👤 Nom: ${encodeURIComponent(name)}%0A` +
+        `📞 Tel: ${encodeURIComponent(phone)}%0A` +
+        `🚗 Voiture: ${encodeURIComponent(car)}%0A` +
+        `📍 Ville: ${encodeURIComponent(city)}%0A` +
+        `📅 Début: ${encodeURIComponent(start)}%0A` +
+        `📅 Fin: ${encodeURIComponent(end)}%0A%0A` +
+        `📝 Message: ${encodeURIComponent(msg || "—")}`;
+
+      const wa = `https://wa.me/212713269054?text=${text}`;
+      window.open(wa, "_blank");
+    });
+  </script>
 
 </body>
 </html>
